@@ -39,3 +39,10 @@ export const mul = (numOne: UserInputType, numTwo: UserInputType) =>
 
 export const sub = (numOne: UserInputType, numTwo: UserInputType) =>
   subtract(normalize(String(numOne)), normalize(String(numTwo)));
+
+export const div = (numOne: UserInputType, numTwo: UserInputType) => {
+  const dividend = BigInt(normalize(String(numOne)));
+  const divisor = BigInt(normalize(String(numTwo)));
+
+  return (dividend / divisor).toString();
+};
