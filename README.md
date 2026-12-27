@@ -29,7 +29,7 @@ npm install --save sci-calci
 ```js
 const assert = require('assert');
 
-const {add, sub, mul, addFromArray, lt} = require('sci-calci');
+const {add, sub, mul, div, addFromArray, lt} = require('sci-calci');
 
 assert.strictEqual(
   add('95857458950595857575789506', '969685885748595050059484'),
@@ -50,6 +50,12 @@ assert.strictEqual(
 );
 
 assert.strictEqual(
+  div('1964536468108273617340322645756586025790', '958504957305857494505'),
+  '2049584045585058958',
+  'Division failed',
+);
+
+assert.strictEqual(
   addFromArray(['21', '95', '25']),
   '141',
   'Add numbers from array failed',
@@ -65,6 +71,9 @@ assert.strictEqual(lt('153', '100'), false, '153 is not less than 100');
 - Addition
 - Subraction
 - Multiplication
+- Integer division (`div`) returns the quotient as a string, truncating toward zero.
+  For example, `div(-7, 2)` returns `'-3'`. Dividing by zero throws a `RangeError`.
+  Pass large integers as strings to avoid losing precision before calling `div`.
 - Less than opertor
 
 ## License
